@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "llmsmith",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["-m", "uvicorn", "llmsmith.server.app:app", "--host", "127.0.0.1", "--port", "8421"],
+      "port": 8421
+    }
+  ]
+}

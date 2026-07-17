@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+llmsmith.db
+llmsmith.db-wal
+llmsmith.db-shm
+run-export.json
+.pytest_cache/
+.DS_Store

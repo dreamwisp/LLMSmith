@@ -1,0 +1,52 @@
+# llmsmith.yaml — all keys optional; the values below are the defaults.
+# Unknown keys are hard errors on purpose: a typo in eval config should fail
+# loudly, not silently run with defaults.
+
+modules:                              # @eval modules imported at startup so
+  - examples.workflow_agent           # dashboard-started runs can execute them
+  - examples.ollama_agent             # real-model agent (qwen via Ollama)
+
+storage:
+  url: sqlite:///./llmsmith.db        # any SQLAlchemy URL; WAL auto-enabled for SQLite
+
+server:
+  host: 127.0.0.1                     # loopback by default — see spec §15.4
+  port: 8421
+
+models:
+  default: mock/demo-small            # model under evaluation (per-run override)
+  judge: mock/judge-large             # LLM_JUDGE / LLM_PANEL / RUBRIC / synth filter
+  planner: mock/planner               # synth PLAN phase
+  executor: mock/executor             # synth ACT phase
+  # real providers look like: ollama/llama3.1:8b, openai/gpt-4o-mini,
+  # anthropic/claude-sonnet-5
+
+providers:
+  ollama_url: http://localhost:11434
+  openai:
+    api_key: "${OPENAI_API_KEY}"      # env references ONLY — literals are rejected
+  anthropic:
+    api_key: "${ANTHROPIC_API_KEY}"
+  max_concurrent_calls: 16            # global LLM-call semaphore
+  max_retries: 3                      # retry budget per call (backoff + jitter)
+
+run_defaults:
+  k: 1                                # trials per case (pass@k / pass^k need k>1)
+  parallel: 8                         # concurrent trials per run
+  seed: 1337                          # base seed; per-trial seeds derive from it
+
+stats:
+  se_warning_threshold: 0.10          # 'low data' badge at/above this SE (axiom A3)
+  se_target: 0.05                     # synth generator sizes suites toward this
+  saturated_pass_rate: 0.95           # SATURATED badge threshold ...
+  saturated_window: 5                 # ... over this many consecutive runs
+  error_rate_alert: 0.02              # red error-rate badge (errors != failures, A7)
+
+synth:
+  auto_accept_confidence: 0.6         # judge confidence to skip human review
+  dedup_threshold: 0.95               # cosine similarity above this = duplicate
+  max_synth_fraction: 0.7             # cap on synthetic share of a suite
+
+clustering:
+  min_failures: 3                     # below this, failures are listed directly
+  similarity_threshold: 0.35          # greedy agglomeration cutoff

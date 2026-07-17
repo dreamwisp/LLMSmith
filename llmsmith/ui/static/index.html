@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLMSmith</title>
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>⚒️</text></svg>">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">⚒</div>
+      <div>
+        <div class="brand-name">LLMSmith</div>
+        <div class="brand-sub">local-first evals</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#/overview" data-nav="overview"><span class="ico">◫</span> Suites</a>
+      <a href="#/runs" data-nav="runs"><span class="ico">▶</span> Runs</a>
+      <a href="#/compare" data-nav="compare"><span class="ico">⇄</span> Compare</a>
+      <a href="#/synth" data-nav="synth"><span class="ico">✦</span> Synth data</a>
+      <a href="#/review" data-nav="review"><span class="ico">✓</span> Review queue <span id="review-badge" class="nav-badge hidden">0</span></a>
+      <a href="#/prompts" data-nav="prompts"><span class="ico">❝</span> Prompts</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="axiom">A3 — no score without its standard error</div>
+      <div id="version" class="muted"></div>
+    </div>
+  </aside>
+  <main id="main"><div class="loading">Loading…</div></main>
+</div>
+<div id="drawer" class="hidden"></div>
+<div id="toast-holder"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>
